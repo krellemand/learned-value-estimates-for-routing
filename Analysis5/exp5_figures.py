@@ -251,13 +251,12 @@ def route_structure() -> pd.DataFrame:
 def plot_evaluation():
     df = load_evaluation()
     # The untrained critic is left out of the thesis figure at the author's
-    # request (2026-12-20); evaluation_summary() still reports it.
+    # request (2026-12-20); so are the re-sequenced VROOM variants (author's
+    # comment, 2026-12-20). evaluation_summary() still reports both.
     methods = {"trained": ("Trained\ncritic", BLUE),
-               "vroom1_reseq": ("VROOM 1\nre-sequenced", GREY),
-               "vroom5": ("VROOM\nlevel 5", ORANGE),
-               "vroom5_reseq": ("VROOM 5\nre-sequenced", GREY)}
+               "vroom5": ("VROOM\nlevel 5", ORANGE)}
     methods = {m: v for m, v in methods.items() if m in set(df.method)}
-    fig, ax = plt.subplots(figsize=(6.3, 3.0))
+    fig, ax = plt.subplots(figsize=(4.0, 3.0))
     rng = np.random.default_rng(0)
     for k, (method, (label, colour)) in enumerate(methods.items()):
         d = df[df.method == method]

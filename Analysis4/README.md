@@ -55,8 +55,15 @@ trained from random weights inside the solver. VROOM levels 1 and 5 are the refe
    done
    ```
 
+5. Time the prediction head, the encoder and a tree search on one CPU thread:
+
+   ```bash
+   python -m Analysis4.exp4_budget timing
+   python -m Analysis4.exp4_head_share
+   ```
+
 Results are written to the two training folders above, to `experiment4_eval/` and to
-`experiment4_budget/root/`.
+`experiment4_budget/`.
 
 ## Figures and tables
 

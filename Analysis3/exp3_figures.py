@@ -227,7 +227,9 @@ def state_summary() -> pd.DataFrame:
 def plot_state_bias():
     s = load_test_states()
     show = ["exp2_supervised", "scratch", "pretrained_v2", "continued_batch32"]
-    fig, axes = plt.subplots(1, 2, figsize=(7, 2.9))
+    # The Spearman panel was removed at the author's request (2026-12-20).
+    fig, ax = plt.subplots(figsize=(4.2, 2.9))
+    axes = [ax]
     markers = {"exp2_supervised": "o", "scratch": "o", "pretrained_v2": "s",
                "continued_batch32": "^"}
     for label in show:
@@ -237,15 +239,9 @@ def plot_state_bias():
         by_k = g.groupby("k").signed_pe.mean()
         axes[0].plot(by_k.index, by_k.values, color=color, marker=markers[label], markersize=3,
                      linewidth=1.5, label=name)
-        rank = g.groupby("k").apply(lambda x: x.prediction.corr(x.target, method="spearman"),
-                                    include_groups=False)
-        axes[1].plot(rank.index, rank.values, color=color, marker=markers[label], markersize=3,
-                     linewidth=1.5, label=name)
     axes[0].axhline(0, color=TEXT_SECONDARY, linewidth=0.8, linestyle=":")
     axes[0].set_ylabel("Mean signed error (%)")
     axes[0].set_ylim(-10, 165)
-    axes[1].set_ylabel("Spearman correlation within $k$")
-    axes[1].set_ylim(0.7, 1.0)
     for ax in axes:
         ax.set_xlabel("Visited cities $k$")
         ax.set_xticks([1, 5, 10, 15, 19])

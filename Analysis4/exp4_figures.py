@@ -335,11 +335,11 @@ def plot_critic_accuracy():
     a4 = s.loc[list(CHECKPOINT_POS)]
     x = [CHECKPOINT_POS[m][0] for m in a4.index]
     exp2 = s.loc["experiment2_supervised"] if "experiment2_supervised" in s.index else None
-    fig, axes = plt.subplots(1, 3, figsize=(6.3, 2.4))
+    # The Spearman panel was removed at the author's request (2026-12-20).
+    fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.5))
     panels = [
         ("mae", "MAE of $\\mu$ against $V^*$", "(a) Remaining-cost error", None),
-        ("within_state_spearman", "Spearman correlation", "(b) Successor ranking", None),
-        ("decision_accuracy", "Optimal next customer (%)", "(c) Greedy decisions",
+        ("decision_accuracy", "Optimal next customer (%)", "(b) Greedy decisions",
          "nn_decision_accuracy"),
     ]
     for ax, (col, ylabel, title, ref) in zip(axes, panels):
@@ -355,7 +355,6 @@ def plot_critic_accuracy():
         ax.set_xlabel("Training instance")
         ax.set_xticks([0, 50, 100, 150, 200])
         _style(ax)
-    axes[1].axhline(0, color=TEXT_SECONDARY, lw=0.8)
     handles, labels = [], []
     for ax in axes:
         for h, l in zip(*ax.get_legend_handles_labels()):
