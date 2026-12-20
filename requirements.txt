@@ -1,0 +1,12 @@
+# Python 3.11. Versions of the environment the experiments were run in.
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.5
+matplotlib==3.11.1
+h5py==3.16.0
+ortools==9.15.6755
+pyvroom==1.15.2
+torch==2.14.0
+tensordict==0.14.2
+torchrl==0.14.0
+rl4co==0.7.0
